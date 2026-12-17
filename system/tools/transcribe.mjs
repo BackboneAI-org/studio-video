@@ -24,8 +24,8 @@ const whisper = JSON.parse(readFileSync(join(folder, "transcript.json"), "utf8")
 
 const norm = (w) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 
-let words = whisper.map((w) => ({ text: w.text.trim(), start: w.start, end: w.end }));
-if (srt) words = align(readFileSync(resolve(srt), "utf8"), whisper);
+let words = dropHallucinations(whisper.map((w) => ({ text: w.text.trim(), start: w.start, end: w.end })));
+if (srt) words = align(readFileSync(resolve(srt), "utf8"), words);
 
 // The brand's word list: whole words, case-insensitive, punctuation kept.
 const listPath = join(brandDir(), "mots.json");
@@ -42,6 +42,23 @@ words = words.map((w) => {
 
 writeFileSync(join(folder, "words.json"), JSON.stringify(words.map((w) => ({ ...w, start: +w.start.toFixed(2), end: +w.end.toFixed(2) })), null, 1) + "\n");
 console.log(`${words.length} mots${srt ? " (texte du fichier de sous-titres)" : ""}, ${fixed} corrigés par la liste de la marque → words.json`);
+
+/** Whisper writes these credits over music or silence, from its training subtitles: they were never said. */
+function dropHallucinations(list) {
+  const PHRASES = [/sous-titres? réalisés? par la communauté d'amara\.org/i, /sous-titrage st'? ?\d*/i, /amara\.org/i,
+    /merci d'avoir regardé( cette vidéo)?/i, /thanks? for watching/i, /subtitles by the amara\.org community/i];
+  let text = "", starts = [];
+  list.forEach((w) => { starts.push(text.length); text += w.text.replace(/’/g, "'") + " "; });
+  const drop = new Set();
+  for (const re of PHRASES) {
+    const g = new RegExp(re.source, "gi");
+    for (const m of text.matchAll(g)) {
+      starts.forEach((s, i) => { if (s >= m.index - 1 && s < m.index + m[0].length) drop.add(i); });
+    }
+  }
+  if (drop.size) console.log(`${drop.size} mots retirés : une formule que Whisper invente sur un silence ou de la musique`);
+  return list.filter((_, i) => !drop.has(i));
+}
 
 /** Words of a subtitle file, timed with Whisper's timings (longest common subsequence). */
 function align(text, timed) {

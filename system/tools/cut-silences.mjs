@@ -44,7 +44,7 @@ if (!noCut) {
   for (let i = 0; i < starts.length; i++) {
     const s = starts[i], e = ends[i] ?? duration;
     const a = s + pad, b = e - pad;
-    if (e >= duration - 0.01) { // silence until the end: stop after the last word
+    if (e >= duration - 0.3) { // silence until the end (or a click under 0.3 s after it): stop after the last word
       lastWord = s;
       keep.push([r3(cursor), r3(Math.min(s + tail, duration))]);
       cursor = null;
@@ -64,9 +64,8 @@ keep.forEach(([a, b], i) => {
   const d = b - a;
   const last = i === keep.length - 1;
   const padV = last && hold ? `,tpad=stop_mode=clone:stop_duration=${hold}` : "";
-  const fade = last
-    ? `apad=pad_dur=${hold},afade=t=out:st=${(d + hold - 0.35).toFixed(3)}:d=0.35`
-    : `afade=t=out:st=${(d - 0.02).toFixed(3)}:d=0.02`;
+  const out = last ? Math.min(0.35, d + hold) : Math.min(0.02, d / 2);
+  const fade = `${last ? `apad=pad_dur=${hold},` : ""}afade=t=out:st=${Math.max(0, d + (last ? hold : 0) - out).toFixed(3)}:d=${out.toFixed(3)}`;
   parts.push(`[0:v]trim=${a}:${b},setpts=PTS-STARTPTS${scale}${padV}[v${i}]`);
   parts.push(`[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,${fade}[a${i}]`);
 });
