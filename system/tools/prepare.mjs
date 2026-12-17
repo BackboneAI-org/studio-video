@@ -30,6 +30,7 @@ copyFileSync(join(brand, "brand.css"), join(dir, "public", "brand.css"));
 cpSync(join(brand, "fonts"), join(dir, "public", "fonts"), { recursive: true });
 for (const f of readdirSync(brand).filter((f) => /^logo\.(svg|png)$/.test(f))) copyFileSync(join(brand, f), join(dir, "public", f));
 copyFileSync(join(root, "system", "components", "motion.js"), join(dir, "public", "motion.js"));
+cpSync(join(root, "system", "logos"), join(dir, "public", "logos"), { recursive: true, filter: (f) => !f.endsWith(".md") });
 console.log(`Marque : ${basename(brand)}`);
 
 // 2. Cut the silences (a video already edited elsewhere keeps its cuts)
