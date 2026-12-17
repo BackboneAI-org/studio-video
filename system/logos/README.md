@@ -1,11 +1,11 @@
 # Logos des marques tierces
 
-Les logos des outils cités dans les vidéos. Copie ceux dont tu as besoin dans `public/assets/logos/` du montage.
+Les logos des outils cités dans les vidéos. `prepare.mjs` les copie tous dans `public/logos/` de chaque vidéo : `<img src="logos/notion.svg">`.
 
 ## Règle
 
 - Toujours le logo officiel et sa couleur officielle. Ne jamais redessiner un logo, ne jamais en changer la couleur.
-- Un logo manque : le prendre aux mêmes sources, l'ajouter ici et compléter le tableau.
+- Un logo manque : le prendre aux mêmes sources et le déposer dans `public/logos/` de la vidéo. Après le montage, proposer à la personne de l'ajouter ici pour les prochaines vidéos (et compléter le tableau). Introuvable ou incertain : une carte de texte, jamais un logo dessiné de mémoire.
 - Une icône d'appli se montre comme sur un téléphone : une tuile arrondie à la couleur de la marque, avec le symbole en blanc, ou en noir quand la couleur de la marque est claire.
 - Les variantes `-w` (blanc) et `-k` (noir) sont le fichier d'origine avec `fill="#FFFFFF"` ou `fill="#000000"` ajouté à la balise `<svg>` :
 

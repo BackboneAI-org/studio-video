@@ -55,7 +55,8 @@ if (!noCut) {
     cursor = b;
   }
   if (cursor !== null && duration - cursor > 0.05) keep.push([r3(cursor), r3(duration)]);
-  hold = lastWord < duration ? r3(Math.max(0, lastWord + tail - duration)) : 0;
+  // The video often ends right on the last word: freeze the last frame and pad the sound up to `tail`.
+  hold = r3(Math.max(0, lastWord + tail - duration));
 }
 
 const scale = h > w ? ",scale=1080:1920:flags=lanczos" : "";

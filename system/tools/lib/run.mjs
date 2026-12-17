@@ -28,7 +28,7 @@ export function run(cmd, args, { cwd, quiet = false, capture = false, allowFail 
 }
 
 /** Runs a command and copies its output both to the console and to a log file (like `| tee`). */
-export function runTee(cmd, args, logPath, { cwd, env } = {}) {
+export function runTee(cmd, args, logPath, { cwd, env, quiet } = {}) {
   return new Promise((resolve) => {
     const log = createWriteStream(logPath);
     const child = spawn(cmd, args, {
@@ -37,9 +37,13 @@ export function runTee(cmd, args, logPath, { cwd, env } = {}) {
       shell: isWindows && /\.(cmd|bat)$/i.test(cmd),
     });
     for (const stream of [child.stdout, child.stderr]) {
-      stream.on("data", (d) => { process.stdout.write(d); log.write(d); });
+      stream.on("data", (d) => { if (!quiet) process.stdout.write(d); log.write(d); });
     }
-    child.on("close", (code) => { log.end(); if (code !== 0) process.exit(code ?? 1); resolve(); });
+    child.on("close", (code) => {
+      log.end();
+      if (code !== 0) { if (quiet) console.error(`Échec, le détail est dans ${logPath}`); process.exit(code ?? 1); }
+      resolve();
+    });
   });
 }
 

@@ -30,9 +30,11 @@ Pour chaque ❌, propose l’installation à la personne, en disant ce que c’e
 ## 3. La vérification complète
 
 1. Relance `node system/tools/check-setup.mjs` : tout doit être ✅.
-2. Fais un essai de bout en bout sur la vidéo de test : `node system/tools/make-test-video.mjs videos/essai-source.mp4`, puis `node system/tools/prepare.mjs videos/essai-source.mp4 videos/essai --profil face-camera`. La première transcription télécharge le modèle Whisper (environ 500 Mo) : préviens la personne que ça peut prendre quelques minutes.
+2. Fais un essai de bout en bout sur la vidéo de test (une mire et deux bips, sans voix : aucun sous-titre attendu) : `node system/tools/make-test-video.mjs videos/essai-source.mp4`, puis `node system/tools/prepare.mjs videos/essai-source.mp4 videos/essai --profil face-camera`. La première transcription télécharge le modèle Whisper (environ 500 Mo) : préviens la personne que ça peut prendre quelques minutes.
 3. `node system/tools/render.mjs videos/essai` puis `node system/tools/mix-sfx.mjs videos/essai`. La première fabrication télécharge le navigateur de HyperFrames.
-4. Si `videos/essai/final.mp4` existe, dis à la personne que le studio est prêt, et propose la suite : configurer sa marque (`configurer-ma-marque`). Supprime `videos/essai*` avec son accord.
+4. Si `videos/essai/final.mp4` existe, le studio marche. Supprime `videos/essai*` avec l’accord de la personne.
+5. **Dis-lui comment rouvrir le studio**, c’est indispensable : « Pour monter une vidéo, ouvre une nouvelle conversation dans l’onglet Code et choisis le dossier `studio-video` (pas le dossier au-dessus). C’est là que Claude trouve les règles et les skills du studio. » Donne le chemin complet du dossier.
+6. Propose la suite, dans cette nouvelle conversation : configurer sa marque (`configurer-ma-marque`).
 
 ## Si ça bloque
 

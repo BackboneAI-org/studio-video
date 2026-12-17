@@ -46,10 +46,11 @@
 
   /* captions */
   #captions { position: absolute; inset: 0; pointer-events: none; }
-  .cap { position: absolute; left: 150px; right: 250px; text-align: center; white-space: nowrap; visibility: hidden;
+  /* 150 px / 250 px margins keep captions clear of TikTok's button column (x > 840). Two lines at most. */
+  .cap { position: absolute; left: 150px; right: 250px; text-align: center; text-wrap: balance; visibility: hidden;
          font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1.12; color: var(--cap-color);
          text-shadow: var(--cap-shadow); }
-  .cap em { font-style: normal; color: var(--cap-accent); }
+  .cap em { font-style: normal; color: var(--cap-accent); paint-order: stroke fill; -webkit-text-stroke: 10px rgba(0,0,0,.55); }
 </style>
 </head>
 <body>
@@ -80,7 +81,8 @@
       const tl = gsap.timeline({ paused: true });
       const END = __DURATION__;
       const $ = (s) => document.querySelector(s);
-      const ft = (sel, from, to, at) => tl.fromTo(sel, from, Object.assign({ immediateRender: false }, to), at);
+      // Every animated element starts in its "from" state at 0 s, so it never shows before its own entrance.
+      const ft = (sel, from, to, at) => { tl.set(sel, from, 0); return tl.fromTo(sel, from, Object.assign({ immediateRender: false }, to), at); };
 
       // ---- layouts ---------------------------------------------------------------------------------------
       // Where the captions sit in each layout (top of the caption box, in px).
@@ -113,6 +115,8 @@
         const el = document.createElement("div");
         el.className = "cap";
         el.style.top = CAP_TOP[layoutAt(at)] + "px";
+        // A caption still on screen when the layout changes moves with it, so it never lands on the face.
+        layouts.filter(([t]) => t > at && t < end).forEach(([t, name]) => tl.set(el, { top: CAP_TOP[name] }, t));
         el.innerHTML = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
         host.appendChild(el);
         tl.set(el, { visibility: "visible" }, at);

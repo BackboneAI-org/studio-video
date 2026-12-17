@@ -6,7 +6,7 @@ La seule liste de contrôles du studio. Le contrôleur indépendant la passe poi
 
 1. **Interface Claude** (s'il y en a une) : comparée côte à côte à une capture officielle, selon `regles/interface-claude.md`.
 2. **Chiffres et textes** : aucun chiffre à l'écran ne dépasse ce qui est dit ; rien de ce que le brief ou la charte interdit (voir `regles.md` de la marque, et jamais de promesse de revenus).
-3. **Sous-titres** : identiques à ce qui est dit, noms propres corrigés, deux à quatre mots, jamais sur les cheveux.
+3. **Sous-titres** : identiques à ce qui est dit, noms propres corrigés, deux à trois mots (un mot seul seulement pour un mot fort), jamais sur le visage.
 4. **Placement** : rien d'important dans les zones cachées des réseaux choisis (`regles/montage.md`, Placement).
 5. **Cadrage** : même taille de visage sur tous les plans, jamais de bande ni de remplissage sur les côtés (`regles/sources.md`).
 6. **Logos** : officiels, dans leur couleur.

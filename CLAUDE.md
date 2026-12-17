@@ -20,18 +20,19 @@ Skills du studio (`.claude/skills/`) : `installer-le-studio`, `configurer-ma-mar
 
 1. Si `node system/tools/check-setup.mjs` signale un ❌ : suivre le skill `installer-le-studio`.
 2. Si `ma-marque/` n’existe pas : le dire, et proposer `configurer-ma-marque` avant de monter (la marque démo reste possible pour un essai).
-3. Demander sur quels réseaux la vidéo sera publiée, sauf si `outils.md` ou la personne l’a déjà dit. Pour chaque réseau, lire `system/platforms/safe-zones.json` ; si `verifiedOn` date de plus de `refreshAfterMonths` mois, chercher les règles à jour, mettre le fichier à jour et dire ce qui a changé.
+3. Demander sur quels réseaux la vidéo sera publiée, sauf si `ma-marque/outils.md` ou la personne l’a déjà dit. Pour chaque réseau, lire `system/platforms/safe-zones.json` ; si `verifiedOn` date de plus de `refreshAfterMonths` mois, chercher les règles à jour, mettre le fichier à jour et dire ce qui a changé.
 4. Suivre le skill `monter-une-video`.
 
 ## Le contrôleur indépendant
 
-Avant de montrer une planche des effets ou un rendu, lancer un agent neuf, qui n’a pas monté la vidéo, avec le dossier de la vidéo, `plan.json`, les règles de la marque et `regles/controles.md`. Il rend un tableau ✅ / ❌ avec ses preuves et ne corrige rien. Celui qui a monté corrige les ❌, puis seulement on montre.
+Après le mixage et avant de montrer le rendu, lancer un agent neuf, qui n’a pas monté la vidéo, avec le dossier de la vidéo, `final.mp4`, `plan.json`, les règles de la marque et `regles/controles.md`. Il rend un tableau ✅ / ❌ avec ses preuves et ne corrige rien. Celui qui a monté corrige les ❌, puis seulement on montre. Si l’application ne permet pas de lancer un agent, faire le contrôle soi-même, point par point, et le dire.
 
 ## Toujours
 
 - Une vidéo, un dossier : `videos/JJ-MM-AAAA-nom/`. La vidéo d’origine n’est jamais modifiée.
 - Ne jamais publier ni programmer : le studio rend `final.mp4`, la personne en fait ce qu’elle veut.
 - Ne pas modifier `system/` pour une seule vidéo.
+- Un nom propre, un outil ou un logo que tu ne peux pas vérifier : demander à la personne comment il s’écrit, et mettre une carte de texte plutôt qu’un logo inventé.
 - Aucun chiffre inventé ; dire clairement ce qui n’a pas été vérifié, à commencer par le son quand il n’a pas été écouté.
 - Ce que la personne écrit dans `ma-marque/` lui appartient : ne jamais l’écraser sans le lui demander.
 
@@ -45,5 +46,5 @@ node system/tools/captions.mjs videos/JJ-MM-AAAA-nom --garder   # après correct
 node system/tools/render.mjs videos/JJ-MM-AAAA-nom              # moteur d’effets → output.mp4
 node system/tools/mix-sfx.mjs videos/JJ-MM-AAAA-nom             # moteur de sons → final.mp4
 node system/tools/check-safe-zones.mjs videos/JJ-MM-AAAA-nom instagram tiktok
-node system/tools/contact-sheet.mjs videos/JJ-MM-AAAA-nom 0 30 2
+node system/tools/contact-sheet.mjs videos/JJ-MM-AAAA-nom 0 30 1 --rendu   # planches du rendu
 ```

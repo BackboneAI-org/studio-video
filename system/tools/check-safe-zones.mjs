@@ -17,7 +17,7 @@ const unknown = names.filter(n => !rules.platforms[n]);
 if (unknown.length) throw new Error(`Unknown platform: ${unknown.join(", ")}`);
 
 const age = (Date.now() - new Date(rules.verifiedOn)) / (30.44 * 864e5);
-if (age > rules.refreshAfterMonths) console.log(`Rules are ${Math.floor(age)} months old: refresh safe-zones.json first.\n`);
+if (age > rules.refreshAfterMonths) console.log(`Les règles ont ${Math.floor(age)} mois : mets d’abord à jour safe-zones.json.\n`);
 
 // HyperFrames downloads its own headless Chrome: find it, whatever the system.
 const shells = join(homedir(), ".cache/hyperframes/chrome");
@@ -85,7 +85,7 @@ const hits = (box, zone) => {
 let problems = 0;
 for (const name of names) {
   const zone = rules.platforms[name];
-  console.log(`${zone.label} (rules checked ${rules.verifiedOn})`);
+  console.log(`${zone.label} (règles vérifiées le ${rules.verifiedOn})`);
   if (zone.note) console.log(`  Note: ${zone.note}`);
   const rows = [...seen].flatMap(([text, { samples, from, to }]) => {
     const box = Object.fromEntries(["left", "right", "top", "bottom"].map(k => [k, Math.round(middle(samples, k))]));
@@ -93,8 +93,8 @@ for (const name of names) {
     return found.length ? [{ text, from, to, box, found }] : [];
   }).sort((a, b) => a.from - b.from);
   rows.forEach(({ text, from, to, box, found }) => console.log(
-    `  ${from.toFixed(1)}-${to.toFixed(1)} s  ${found.join("+").padEnd(14)} x ${box.left}-${box.right}, y ${box.top}-${box.bottom}  ${text}`));
-  console.log(rows.length ? `  ${rows.length} texts to review.\n` : "  Nothing in the covered zones.\n");
+    `  ${from.toFixed(1)}-${to.toFixed(1)} s  ${found.map((f) => ({ top: "haut", bottom: "bas", left: "gauche", right: "droite", buttons: "boutons" })[f]).join("+").padEnd(14)} x ${box.left}-${box.right}, y ${box.top}-${box.bottom}  ${text}`));
+  console.log(rows.length ? `  ${rows.length} texte(s) à déplacer.\n` : "  Rien dans les zones cachées.\n");
   problems += rows.length;
 }
 process.exitCode = problems ? 1 : 0;

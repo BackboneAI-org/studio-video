@@ -26,7 +26,7 @@ Une marque fictive, pour monter une première vidéo avant toute configuration. 
 
 ## Sous-titres
 
-- Manrope 800, 64 px, blanc avec une ombre légère, deux à trois mots à la fois.
+- Manrope 800, 64 px, blanc avec une ombre légère, deux à trois mots à la fois ; un mot seul seulement pour un mot fort.
 - Un mot-clé entre étoiles (`*mot*`) passe dans la couleur d’accent.
 - Pas de point ni de virgule en fin de sous-titre.
 

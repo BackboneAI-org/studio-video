@@ -26,7 +26,7 @@ window.Motion = function (tl) {
   // A hand-drawn strike across labels. Put this SVG inside each label (position: relative):
   //   <svg viewBox="0 0 100 30" preserveAspectRatio="none" style="position:absolute; left:-10px; top:50%;
   //     width:calc(100% + 20px); height:30px; margin-top:-15px; overflow:visible">
-  //     <path d="M2 18 C 30 12, 60 20, 98 11" stroke="#EAB300" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+  //     <path d="M2 18 C 30 12, 60 20, 98 11" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
   // Vary the curve a little from one label to the next so it looks drawn by hand.
   const strike = (labels, at, gap) => $$(labels).forEach((el, i) => draw(el.querySelector("path"), at + i * (gap ?? .06), .22));
 
@@ -78,10 +78,10 @@ window.Motion = function (tl) {
   // accents); fill(phoneEl, at) fills them one by one like puzzle pieces; filled(phoneEl)
   // shows a finished screen at once.
   // CSS needed:
-  //   .phone { position:absolute; border-radius:30px; border:3px solid var(--page) }
+  //   .phone { position:absolute; border-radius:30px; border:3px solid var(--bg) }
   //   .phone .blk { position:absolute; border:2px solid rgba(247,247,245,.75); border-radius:8px }
   //   .phone .blk.acc { border-color:var(--accent) }   .phone .blk.round { border-radius:50% }
-  //   .phone .notch { position:absolute; left:38%; width:24%; top:2.5%; height:2.4%; border-radius:8px; background:var(--page) }
+  //   .phone .notch { position:absolute; left:38%; width:24%; top:2.5%; height:2.4%; border-radius:8px; background:var(--bg) }
   const SCREENS = {
     a: [["7%", "8%", "55%", "5%", "t"], ...[0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => [`${7 + c * 22}%`, `${20 + r * 12}%`, "18%", "9%", r === 1 && c === 2 ? "a" : "s"])), ["7%", "82%", "86%", "9%", "a"]],
     b: [["7%", "8%", "48%", "5%", "t"], ...[0, 1, 2, 3, 4].map(r => ["7%", `${19 + r * 12.5}%`, "86%", "9.5%", r === 1 ? "a" : "s"])],
@@ -104,9 +104,9 @@ window.Motion = function (tl) {
     p.querySelectorAll(".blk").forEach(b => gsap.set(b, { backgroundColor: FILL[b.dataset.f], borderColor: FILL[b.dataset.f] }));
   };
 
-  // Status slots (round, 48 px): check() pops a green check, bug() shows an amber bug that blinks.
+  // Status slots (round, 48 px): check() pops a check in the validation colour, bug() shows a bug in the accent colour that blinks.
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-  const BUG = '<svg viewBox="0 0 24 24" fill="none" stroke=C_TEXT stroke-width="2.2" stroke-linecap="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M12 8V5M9 5l1.5 2M15 5l-1.5 2M4 12h3M17 12h3M4 18l3-1M20 18l-3-1"/></svg>';
+  const BUG = '<svg viewBox="0 0 24 24" fill="none" stroke="' + C_TEXT + '" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="8" width="10" height="12" rx="5"/><path d="M12 8V5M9 5l1.5 2M15 5l-1.5 2M4 12h3M17 12h3M4 18l3-1M20 18l-3-1"/></svg>';
   const check = (sel, at) => {
     tl.set($(sel), { innerHTML: CHECK, backgroundColor: C_OK }, at);
     tl.fromTo($(sel), { scale: .4 }, { scale: 1, duration: .25, ease: "back.out(2.5)", immediateRender: false }, at);
