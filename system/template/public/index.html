@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!--
+  Reel template (1080 x 1920) of the studio, for HyperFrames.
+  prepare.mjs copies it into videos/<folder>/public/, with brand.css, the fonts, the logo and motion.js,
+  and replaces __DURATION__. captions.mjs writes the captions between the SOUS-TITRES markers.
+
+  Three layouts, switched with layout(name, at) in the script below:
+    "visage" : the video fills the frame, captions on the chest.
+    "coupe"  : split screen, an animation panel on the top 860 px, the video below.
+    "plein"  : a full-frame animation panel, the voice goes on.
+  Scenes are .scene blocks inside #top (split screen) or #full (full frame), shown with scene(id, from, to).
+  Colours and fonts come only from brand.css: never write a colour here, except official logo colours.
+-->
+<link rel="stylesheet" href="brand.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: var(--body); color: #fff; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+
+  /* the video: full frame, or in the lower panel of the split screen */
+  #face { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  #face video { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus-y, 30%); display: block; }
+
+  /* split screen: animation panel on top, a thin accent seam */
+  #top { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; background: var(--ink); overflow: hidden; visibility: hidden; }
+  #seam { position: absolute; left: 0; top: 852px; width: 1080px; height: 8px; background: var(--accent); visibility: hidden; }
+  #full { position: absolute; inset: 0; background: var(--ink); overflow: hidden; visibility: hidden; }
+  .glow { position: absolute; left: 50%; top: 50%; width: 1100px; height: 760px; transform: translate(-50%, -50%); border-radius: 50%;
+          background: radial-gradient(closest-side, var(--accent-glow), transparent); }
+  .scene { position: absolute; inset: 0; visibility: hidden; }
+
+  /* building blocks for scenes */
+  .title { position: absolute; left: 90px; right: 90px; text-align: center; font-family: var(--display); font-weight: 800;
+           font-size: 84px; line-height: 1.04; letter-spacing: -.025em; color: #fff; }
+  .title em { font-style: normal; color: var(--accent); }
+  .card { position: absolute; background: var(--bg); color: var(--text); border-radius: 30px; padding: 40px 44px;
+          box-shadow: 0 2px 6px rgba(0,0,0,.25), 0 40px 80px -24px rgba(0,0,0,.75); }
+  .card b { font-family: var(--display); font-weight: 800; }
+  .badge { display: inline-flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 999px; background: var(--accent); color: var(--accent-on);
+           font-family: var(--display); font-weight: 800; font-size: 40px; }
+  .label { font-family: var(--mono); font-weight: 500; font-size: 26px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-mute); }
+  .logo { position: absolute; width: 120px; height: 120px; object-fit: contain; }
+
+  /* captions */
+  #captions { position: absolute; inset: 0; pointer-events: none; }
+  .cap { position: absolute; left: 150px; right: 250px; text-align: center; white-space: nowrap; visibility: hidden;
+         font-family: var(--display); font-weight: 800; font-size: 64px; line-height: 1.12; color: var(--cap-color);
+         text-shadow: var(--cap-shadow); }
+  .cap em { font-style: normal; color: var(--cap-accent); }
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="reel" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+
+  <div id="face">
+    <video id="bg-video" src="input-video.mp4" playsinline muted data-start="0" data-duration="__DURATION__" data-track-index="1"></video>
+  </div>
+
+  <div id="top">
+    <div class="glow"></div>
+    <!-- split-screen scenes go here: <div class="scene" id="s1">…</div> -->
+  </div>
+  <div id="seam"></div>
+
+  <div id="full">
+    <div class="glow"></div>
+    <!-- full-frame scenes go here -->
+  </div>
+
+  <div id="captions"></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="motion.js"></script>
+  <script>
+    (function () {
+      const gsap = window.gsap;
+      const tl = gsap.timeline({ paused: true });
+      const END = __DURATION__;
+      const $ = (s) => document.querySelector(s);
+      const ft = (sel, from, to, at) => tl.fromTo(sel, from, Object.assign({ immediateRender: false }, to), at);
+
+      // ---- layouts ---------------------------------------------------------------------------------------
+      // Where the captions sit in each layout (top of the caption box, in px).
+      const CAP_TOP = { visage: 1120, coupe: 880, plein: 1100 };
+      const layouts = [];
+      function layout(name, at) {
+        layouts.push([at, name]);
+        const split = name === "coupe";
+        tl.set("#face", split ? { top: 860, height: 1060 } : { top: 0, height: 1920 }, at);
+        tl.set("#top, #seam", { visibility: split ? "visible" : "hidden" }, at);
+        tl.set("#full", { visibility: name === "plein" ? "visible" : "hidden" }, at);
+      }
+      const layoutAt = (t) => layouts.filter(([at]) => at <= t + 1e-3).at(-1)?.[1] ?? "visage";
+
+      // A scene is shown from `from` to `to`; its children animate inside that span.
+      function scene(id, from, to) {
+        tl.set(id, { visibility: "visible" }, from);
+        tl.set(id, { visibility: "hidden" }, to);
+      }
+      const pop = (sel, at, from) => ft(sel, Object.assign({ opacity: 0, scale: .6 }, from || {}), { opacity: 1, scale: 1, y: 0, duration: .42, ease: "back.out(1.6)" }, at);
+      const rise = (sel, at, dy) => ft(sel, { opacity: 0, y: dy || 80 }, { opacity: 1, y: 0, duration: .5, ease: "expo.out" }, at);
+
+      // ---- the edit: layouts and scenes (written for each video, from plan.json) ------------------------
+      layout("visage", 0);
+
+      // ---- captions (captions.mjs writes them; [start, "text with *accent*", end]) -------------------------
+      const caps = /*SOUS-TITRES*/ [] /*FIN*/;
+      const host = $("#captions");
+      caps.forEach(([at, text, end]) => {
+        const el = document.createElement("div");
+        el.className = "cap";
+        el.style.top = CAP_TOP[layoutAt(at)] + "px";
+        el.innerHTML = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+        host.appendChild(el);
+        tl.set(el, { visibility: "visible" }, at);
+        ft(el, { scale: .85, y: 8 }, { scale: 1, y: 0, duration: .12, ease: "back.out(3)" }, at);
+        tl.set(el, { visibility: "hidden" }, Math.min(end, END));
+      });
+
+      tl.set({}, {}, END);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["reel"] = tl;
+    })();
+  </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+---
+name: monter-une-video
+description: "Monte une vidéo dans le studio : coupe les silences, écrit les sous-titres, ajoute des effets visuels à la marque (HyperFrames) et des bruitages, puis fabrique final.mp4, avec validation de la personne à chaque étape. À utiliser dès qu’elle donne une vidéo à monter : « monte cette vidéo », « fais-en un Reel », « ajoute les effets », « refais le montage », même sans le mot montage."
+---
+
+# Monter une vidéo
+
+Lis d’abord `CLAUDE.md` (Avant chaque montage), les fichiers de la marque et `regles/montage.md`. Une seule question à la fois à la personne.
+
+## 1. Préparer
+
+1. Le profil de la vidéo (`regles/sources.md`) : demande-le s’il n’est pas évident ; un profil « Pas encore » ne se monte pas.
+2. Les réseaux visés (`outils.md` de la marque, sinon demande).
+3. `node system/tools/prepare.mjs "<vidéo>" videos/JJ-MM-AAAA-nom --profil <profil>` (ajoute `--srt <fichier>` si la personne a des sous-titres déjà relus).
+4. Regarde les planches (`planches/`) : où est le visage, s’il y a des sous-titres incrustés, si l’image est verticale.
+5. Relis `captions.json` contre `words.json` : noms propres, mots mal compris. Corrige, mets un mot-clé par phrase importante entre étoiles (`*mot*`), puis `node system/tools/captions.mjs videos/<dossier> --garder`.
+
+## 2. Le plan de montage
+
+Remplis `plan.json` → `reseaux`, `scenes`, `sons`, à partir de ce qui est dit (`words.json`) :
+- l’accroche (les 3 premières secondes) en écran coupé, avec un titre court et un mot en couleur d’accent ;
+- une scène par idée forte : un mot-clé, un chiffre dit, un logo d’outil cité, une liste qui se remplit ; jamais plus de quelques secondes en plein écran ;
+- l’appel à l’action en fin de vidéo, tel qu’il est dit ;
+- les bruitages aux transitions et aux moments clés, au dosage de la marque.
+
+Montre le plan à la personne en quelques lignes (temps, mise en page, ce qu’on voit, son) et attends son accord.
+
+## 3. Composer et contrôler
+
+1. Écris les scènes dans `public/index.html`, dans la zone « the edit » du modèle : `layout(...)` pour chaque changement de mise en page, des blocs `.scene` dans `#top` ou `#full`, animés avec `pop`, `rise`, `ft` ou `motion.js`. Respecte `regles/hyperframes.md`, et `regles/interface-claude.md` pour une interface de logiciel.
+2. `node system/tools/render.mjs videos/<dossier>`, puis une planche du rendu : `ffmpeg -i videos/<dossier>/output.mp4 -vf fps=2,scale=270:-1,tile=8x4 videos/<dossier>/planche-effets.jpg`. Regarde-la.
+3. `node system/tools/check-safe-zones.mjs videos/<dossier> <réseaux>` : rien d’important dans les zones cachées.
+4. Lance le contrôleur indépendant (`CLAUDE.md`) avec `regles/controles.md`. Corrige chaque ❌.
+5. Montre la planche à la personne.
+
+## 4. Le son et le rendu final
+
+1. `node system/tools/mix-sfx.mjs videos/<dossier>` → `final.mp4`.
+2. Mesure le son (`ffmpeg -i final.mp4 -af ebur128 -f null -` : environ −14 LUFS) et dis clairement que tu ne l’as pas écouté.
+3. Donne le chemin de `final.mp4` à la personne et attends ses retours.
+
+## 5. Les retours
+
+La personne parle comme à un monteur : « moins de bruitages », « coupe à 11 s », « le titre plus gros », « enlève le plein écran ». Modifie `plan.json` puis la composition, refais le rendu, et repasse le contrôleur sur ce qui a changé. Ne publie jamais rien.

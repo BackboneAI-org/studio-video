@@ -1,0 +1,10 @@
+{
+  "name": "studio-video",
+  "private": true,
+  "description": "Un studio de montage vidéo piloté par Claude Code : coupes, sous-titres, effets à ta marque et bruitages.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "hyperframes": "0.8.164"
+  }
+}

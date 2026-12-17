@@ -1,0 +1,78 @@
+{
+  "verifiedOn": "2026-10-30",
+  "refreshAfterMonths": 3,
+  "frame": {
+    "width": 1080,
+    "height": 1920
+  },
+  "status": "Third-party reports of each platform's ad templates. No official page could be read directly, and the sources disagree, so the strictest common figures are kept.",
+  "platforms": {
+    "instagram": {
+      "label": "Instagram Reels",
+      "top": 269,
+      "bottom": 672,
+      "left": 65,
+      "right": 65,
+      "sources": [
+        "https://www.socialync.io/tools/safe-zones/instagram-reels",
+        "https://www.hopperhq.com/blog/instagram-reel-size/"
+      ]
+    },
+    "tiktok": {
+      "label": "TikTok",
+      "top": 240,
+      "bottom": 660,
+      "left": 120,
+      "right": 120,
+      "rightColumn": {
+        "fromY": 840,
+        "width": 240
+      },
+      "sources": [
+        "https://www.socialync.io/tools/safe-zones/tiktok",
+        "https://www.upload-post.com/tools/safe-zone-checker/",
+        "https://adkit.so/tools/safe-zones/tiktok"
+      ]
+    },
+    "youtube": {
+      "label": "YouTube Shorts",
+      "top": 288,
+      "bottom": 672,
+      "left": 48,
+      "right": 192,
+      "note": "YouTube has no private messages: a call to action promising a DM cannot be kept there.",
+      "sources": [
+        "https://zeely.ai/blog/youtube-safe-zones/",
+        "https://www.revid.ai/youtube-shorts-safe-zone"
+      ]
+    },
+    "meta-ads": {
+      "label": "Meta Reels ads (Instagram and Facebook)",
+      "top": 269,
+      "bottom": 672,
+      "left": 65,
+      "right": 65,
+      "note": "Ad placements: Meta draws the caption, the sponsor line and the call-to-action button at the bottom. Meta's help article (facebook.com/business/help/980593475366490) could not be read on 10 Nov 2026; these figures (14 % top, 35 % bottom, 6 % sides) are the consensus of guides that cite it. One guide gives 40 % at the bottom for ads with a disclaimer.",
+      "sources": [
+        "https://www.facebook.com/business/help/980593475366490",
+        "https://billo.app/blog/meta-ads-safe-zones",
+        "https://adsuploader.com/blog/meta-ads-safe-zones",
+        "https://www.socialync.io/tools/safe-zones/facebook-reels"
+      ],
+      "verifiedOn": "2026-11-10"
+    },
+    "facebook": {
+      "label": "Facebook Reels",
+      "top": 269,
+      "bottom": 672,
+      "left": 65,
+      "right": 65,
+      "note": "Not confirmed for Facebook: the guide reuses the margins Meta prints for Instagram and Facebook Reels ads (14 % top, 35 % bottom, 6 % sides). Check on a phone.",
+      "sources": [
+        "https://www.socialync.io/tools/safe-zones/facebook-reels",
+        "https://www.facebook.com/business/ads/facebook-instagram-reels-ads"
+      ],
+      "verifiedOn": "2026-11-10"
+    }
+  }
+}

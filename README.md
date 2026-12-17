@@ -1,0 +1,46 @@
+# Studio vidéo
+
+Donne une vidéo à Claude, il te rend un Reel monté : les silences coupés, les sous-titres, des effets visuels à tes couleurs et des bruitages. Tu regardes, tu corriges comme avec un monteur, et rien n’est publié sans toi.
+
+Il tourne dans **Claude Code**, l’onglet **Code** de l’application Claude sur ton ordinateur (Mac ou Windows).
+
+## Installer (une seule fois)
+
+1. Ouvre l’application Claude, onglet **Code**.
+2. Choisis un dossier où ranger le studio (par exemple `Documents`), puis écris :
+   > Installe le studio vidéo depuis https://github.com/BackboneAI-org/studio-video et vérifie que tout marche.
+3. Claude télécharge le studio, installe ce qui manque et te dit quand c’est prêt. Il peut te demander d’accepter une installation : lis ce qu’il propose avant de dire oui.
+
+## Configurer ta marque (une seule fois)
+
+Dans le dossier du studio, demande :
+- « Configure ma marque » : tes couleurs, tes polices et ton logo, repris de ton site ou de ta charte ;
+- « Configure mes règles » : ce qui ne doit jamais apparaître, les noms à bien écrire, ton appel à l’action ;
+- « Configure mes outils » : tes réseaux, et d’où viennent tes vidéos.
+
+Sans configuration, le studio utilise une marque démo, pour essayer.
+
+## Monter une vidéo
+
+> Monte cette vidéo en Reel : [glisse ta vidéo ici]
+
+Claude prépare la vidéo, te propose son plan de montage, puis te montre une planche des effets et le rendu. Donne tes retours comme à un monteur : « moins de bruitages », « coupe à 11 s », « le titre plus gros ». La vidéo finie est `final.mp4`, dans `videos/`.
+
+## Les vidéos possibles
+
+| Ta vidéo | Prêt ? |
+|---|---|
+| Face caméra, au téléphone ou avec un outil d’enregistrement (Tella, Loom…) | Oui |
+| Déjà montée avec un autre outil | Oui, sans test réel pour l’instant |
+| Sans visage (une visite, un produit, un écran) | Pas encore |
+
+## Ce qui reste sur ton ordinateur
+
+Tes vidéos, ta marque (`ma-marque/`) et tes montages (`videos/`) ne quittent jamais ton ordinateur. Une mise à jour du studio ne les touche pas.
+
+## Comment c’est fait
+
+- [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) fabrique la vidéo image par image à partir de HTML, et transcrit la voix avec Whisper.
+- ffmpeg coupe, mixe et encode.
+- Les bruitages viennent d’[earshot](https://github.com/Leonxlnx/earshot) (MIT).
+- Le studio sépare la décision (le plan de montage) des outils qui l’exécutent : voir `system/moteurs/`.
