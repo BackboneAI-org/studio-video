@@ -97,14 +97,14 @@
 
       // A scene is shown from `from` to `to`; its children animate inside that span.
       function scene(id, from, to) {
-        tl.set(id, { visibility: "visible" }, from);
+        tl.set(id, { visibility: "inherit" }, from); // "inherit", never "visible": a hidden panel must hide its scenes
         tl.set(id, { visibility: "hidden" }, to);
       }
       const pop = (sel, at, from) => ft(sel, Object.assign({ opacity: 0, scale: .6 }, from || {}), { opacity: 1, scale: 1, y: 0, duration: .42, ease: "back.out(1.6)" }, at);
       const rise = (sel, at, dy) => ft(sel, { opacity: 0, y: dy || 80 }, { opacity: 1, y: 0, duration: .5, ease: "expo.out" }, at);
 
       // ---- the edit: layouts and scenes (written for each video, from plan.json) ------------------------
-      layout("visage", 0);
+      // The video starts in "visage". Call layout() once per change, never twice at the same time.
 
       // ---- captions (captions.mjs writes them; [start, "text with *accent*", end]) -------------------------
       const caps = /*SOUS-TITRES*/ [] /*FIN*/;
