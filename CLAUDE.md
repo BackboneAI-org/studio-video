@@ -7,6 +7,8 @@ Un studio de montage piloté par Claude Code. La personne donne une vidéo ; Cla
 | Fichier | Quand le lire |
 |---|---|
 | `ma-marque/` (sinon `marque-demo/`) : `brand.md`, `regles.md`, `outils.md`, `mots.json` | Avant chaque montage |
+| `ma-marque/styles/` : `index.md` (le style par défaut et les autres), une fiche par style | Avant chaque montage, pour le style choisi |
+| `system/modeles/style.md` | Le modèle de toute nouvelle fiche de style |
 | `regles/montage.md` | Avant de préparer et de composer |
 | `regles/sources.md` | Pour choisir le profil de la vidéo |
 | `regles/interface-claude.md` | Avant toute scène qui montre l’interface d’un logiciel |
@@ -14,7 +16,7 @@ Un studio de montage piloté par Claude Code. La personne donne une vidéo ; Cla
 | `regles/controles.md` | Avant de montrer une planche ou un rendu |
 | `system/moteurs/README.md` | Pour comprendre ou remplacer un outil (effets, sons, génération) |
 
-Skills du studio (`.claude/skills/`) : `installer-le-studio`, `configurer-ma-marque`, `configurer-mes-regles`, `configurer-mes-outils`, `monter-une-video`.
+Skills du studio (`.claude/skills/`) : `installer-le-studio`, `configurer-ma-marque`, `configurer-mes-regles`, `configurer-mes-outils`, `reproduire-un-style`, `monter-une-video`.
 
 ## Avant chaque montage
 
@@ -43,8 +45,11 @@ npm install                                                     # une fois, à l
 node system/tools/check-setup.mjs                               # ce qui manque
 node system/tools/prepare.mjs <vidéo.mp4> videos/JJ-MM-AAAA-nom --profil face-camera
 node system/tools/captions.mjs videos/JJ-MM-AAAA-nom --garder   # après correction de captions.json
+node system/tools/render.mjs videos/JJ-MM-AAAA-nom --planche   # une image par scène, avant tout rendu
+node system/tools/render.mjs videos/JJ-MM-AAAA-nom --echantillon 5   # l’accroche seule → echantillon.mp4
 node system/tools/render.mjs videos/JJ-MM-AAAA-nom              # moteur d’effets → output.mp4
 node system/tools/mix-sfx.mjs videos/JJ-MM-AAAA-nom             # moteur de sons → final.mp4
 node system/tools/check-safe-zones.mjs videos/JJ-MM-AAAA-nom instagram tiktok
 node system/tools/contact-sheet.mjs videos/JJ-MM-AAAA-nom 0 30 1 --rendu   # planches du rendu
+node system/tools/analyse-reference.mjs <vidéo.mp4> references/nom   # mesures et planches d’une vidéo d’inspiration
 ```

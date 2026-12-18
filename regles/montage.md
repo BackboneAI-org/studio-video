@@ -15,7 +15,7 @@ Avant d’écrire la composition, remplir `plan.json` : les réseaux visés, pui
 
 ## Composer
 
-- Trois mises en page qui alternent : `visage`, `coupe` (écran coupé, animation sur les 860 px du haut), `plein` (animation plein écran). Le visage reste à l’écran la plupart du temps ; un plein écran ne dure que quelques secondes.
+- Trois mises en page qui alternent : `visage`, `coupe` (écran coupé, animation sur les 860 px du haut), `plein` (animation plein écran). Le visage reste à l’écran la plupart du temps ; un plein écran ne dure que quelques secondes. Si la fiche du style choisi (`styles/` de la marque) donne d’autres proportions, c’est elle qui décide.
 - Une scène = une idée dite à ce moment-là : un mot-clé, un chiffre dit, un logo d’outil cité, une liste qui se remplit. Elle apparaît **sur le mot**, au temps de `words.json`.
 - Animations réutilisables : `system/components/` (`motion.js`, déjà copié dans `public/`).
 - Marques citées (outils, réseaux) : leur logo officiel de `system/logos/`, dans sa couleur. S’il manque, le chercher aux sources de `system/logos/README.md`.

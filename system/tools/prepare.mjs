@@ -50,7 +50,7 @@ run(process.execPath, [join(tools, "contact-sheet.mjs"), dir, "0", String(Math.f
 
 // 5. The edit plan, filled in by Claude before writing the composition
 const plan = {
-  source: src, profil: profile, langue: lang, duree: duration, format: "reel-9x16",
+  source: src, profil: profile, langue: lang, duree: duration, format: "reel-9x16", style: null,
   reseaux: [],
   scenes: [],
   sons: [],

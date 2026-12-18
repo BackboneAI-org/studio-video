@@ -9,6 +9,7 @@ La seule liste de contrôles du studio. Le contrôleur indépendant la passe poi
 3. **Sous-titres** : identiques à ce qui est dit, noms propres corrigés, deux à trois mots (un mot seul seulement pour un mot fort), jamais sur le visage.
 4. **Placement** : rien d'important dans les zones cachées des réseaux choisis (`regles/montage.md`, Placement).
 5. **Cadrage** : même taille de visage sur tous les plans, jamais de bande ni de remplissage sur les côtés (`regles/sources.md`).
+5 bis. **Style** : le style noté dans `plan.json` → `style` ; les mises en page, l'accroche, les sous-titres et les effets signature suivent sa fiche (`styles/` de la marque), dont les proportions passent avant les repères généraux de `regles/montage.md`.
 6. **Logos** : officiels, dans leur couleur.
 
 ## Sur le rendu

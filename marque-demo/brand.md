@@ -32,7 +32,8 @@ Une marque fictive, pour monter une première vidéo avant toute configuration. 
 
 ## Style des effets
 
-- **Dynamique mais sobre.** Trois mises en page qui alternent : visage, écran coupé, plein écran. Le visage reste à l’écran la plupart du temps.
+La façon de monter est décrite style par style dans `styles/` ; le style par défaut est indiqué dans `styles/index.md`. Ce qui suit vaut pour tous les styles, sauf si la fiche du style dit autrement.
+
 - **Zooms doux** : 1,04 au plus.
 - **Bruitages** : une dizaine pour 30 s, à faible volume, aux transitions et aux moments clés seulement.
 - **Cartes** blanches aux angles arrondis sur le fond sombre ; l’accent pour ce qui compte.

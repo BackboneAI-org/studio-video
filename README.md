@@ -25,7 +25,16 @@ Sans configuration, le studio utilise une marque démo, pour essayer.
 
 > Monte cette vidéo en Reel : [glisse ta vidéo ici]
 
-Claude prépare la vidéo, te propose son plan de montage, puis te montre une planche des effets et le rendu. Donne tes retours comme à un monteur : « moins de bruitages », « coupe à 11 s », « le titre plus gros ». La vidéo finie est `final.mp4`, dans `videos/`.
+Claude prépare la vidéo et te propose son plan de montage. Avant de fabriquer quoi que ce soit, il te montre une planche (une image de chaque effet) puis un échantillon des 5 premières secondes : tu valides le style sur quelques secondes, pas sur une vidéo entière. Ensuite viennent le rendu complet et tes retours, comme à un monteur : « moins de bruitages », « coupe à 11 s », « le titre plus gros ». La vidéo finie est `final.mp4`, dans `videos/`.
+
+## Tes styles de montage
+
+Une vidéo dont tu aimes le montage ? Donne-la à Claude :
+> Inspire-toi du montage de cette vidéo : [glisse la vidéo ici]
+
+Il la découpe en images, mesure son rythme, regarde ses sous-titres, ses titres animés et ses mises en page, puis t’écrit une fiche de style. Il reprend la façon de monter, jamais les images, les textes, la musique ou le logo de l’autre créateur ; tes couleurs restent les tiennes.
+
+Tu peux garder plusieurs styles et en choisir un par défaut. « Monte cette vidéo » prend ton style par défaut ; « monte-la avec le style cartes-animees » prend celui-là. La marque démo en a deux pour essayer : `sobre` et `cartes-animees`.
 
 ## Les vidéos possibles
 

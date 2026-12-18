@@ -12,25 +12,28 @@ Lis d’abord `CLAUDE.md` (Avant chaque montage), les fichiers de la marque et `
 1. Le profil de la vidéo (`regles/sources.md`) : demande-le s’il n’est pas évident ; un profil « Pas encore » ne se monte pas.
 2. Les réseaux visés : ceux de `ma-marque/outils.md` s’il existe, sinon demande (la marque démo ne compte pas).
 3. `node system/tools/prepare.mjs "<vidéo>" videos/JJ-MM-AAAA-nom --profil <profil>` (ajoute `--srt <fichier>` si la personne a des sous-titres déjà relus).
-4. Regarde les planches (`planches/`) : où est le visage, s’il y a des sous-titres incrustés, si l’image est verticale.
-5. Relis `captions.json` contre `words.json` : noms propres, mots mal compris. Corrige, mets un mot-clé par phrase importante entre étoiles (`*mot*`), puis `node system/tools/captions.mjs videos/<dossier> --garder`.
+4. Le style : celui qu’elle a nommé (« avec le style cartes-animees »), sinon le style « Par défaut » de `styles/index.md` de la marque. Lis sa fiche dans `styles/` et note son nom dans `plan.json` → `style`. Un nom inconnu : donne-lui la liste du tableau et demande. Pas de dossier `styles/` : suis les repères ci-dessous.
+5. Regarde les planches (`planches/`) : où est le visage, s’il y a des sous-titres incrustés, si l’image est verticale.
+6. Relis `captions.json` contre `words.json` : noms propres, mots mal compris. Corrige, mets un mot-clé par phrase importante entre étoiles (`*mot*`), puis `node system/tools/captions.mjs videos/<dossier> --garder`.
 
 ## 2. Le plan de montage
 
-Remplis `plan.json` → `reseaux`, `scenes`, `sons`, à partir de ce qui est dit (`words.json`) :
+Remplis `plan.json` → `reseaux`, `scenes`, `sons`, à partir de ce qui est dit (`words.json`). La fiche du style choisi passe avant les repères ci-dessous : son rythme, son accroche, ses sous-titres, ses mises en page, ses bruitages et ses effets signature. Sans fiche :
 - l’accroche (les 3 premières secondes) en écran coupé, avec un titre court et un mot en couleur d’accent ;
 - une scène par idée forte : un mot-clé, un chiffre dit, un logo d’outil cité, une liste qui se remplit ; jamais plus de quelques secondes en plein écran ;
 - l’appel à l’action en fin de vidéo, tel qu’il est dit ;
 - les bruitages aux transitions et aux moments clés, au dosage de la marque.
 
-Montre le plan à la personne en quelques lignes (temps, mise en page, ce qu’on voit, son) et attends son accord.
+Montre le plan à la personne en quelques lignes, en commençant par le style utilisé (« Je monte avec ton style par défaut, sobre »), puis temps, mise en page, ce qu’on voit, son ; attends son accord.
 
 ## 3. Composer
 
 1. Écris les scènes dans `public/index.html`, dans la zone « the edit » du modèle : `layout(...)` pour chaque changement de mise en page (jamais deux à la même seconde), des blocs `.scene` dans `#top` ou `#full`, animés avec `pop`, `rise`, `ft` ou `motion.js`. Respecte `regles/hyperframes.md`, et `regles/interface-claude.md` pour une interface de logiciel.
-2. `node system/tools/render.mjs videos/<dossier>` (environ une seconde de calcul par seconde de vidéo).
-3. `node system/tools/contact-sheet.mjs videos/<dossier> 0 <durée> 1 --rendu`, puis regarde les planches de `planches-rendu/` : chaque élément apparaît à son moment, aucun sous-titre sur les yeux ni la bouche, rien de coupé.
-4. `node system/tools/check-safe-zones.mjs videos/<dossier> <réseaux>` : « Rien dans les zones cachées » pour chaque réseau.
+2. **La planche, avant tout rendu** : `node system/tools/render.mjs videos/<dossier> --planche` dessine une image de chaque scène en quelques secondes (`planche-plan/`). Regarde-la toi-même (`regles/controles.md`, Sur la planche des effets), corrige, puis montre-la à la personne. Une erreur vue ici ne coûte pas de rendu.
+3. **L’échantillon** : après son accord, `node system/tools/render.mjs videos/<dossier> --echantillon 5` rend l’accroche seule (`echantillon.mp4`). Montre-le : c’est là qu’elle juge le style. Si le style vient d’une vidéo d’inspiration qu’elle a encore, propose la comparaison côte à côte (skill `reproduire-un-style`, étape 5).
+4. Après son accord : `node system/tools/render.mjs videos/<dossier>` (environ une seconde de calcul par seconde de vidéo).
+5. `node system/tools/contact-sheet.mjs videos/<dossier> 0 <durée> 1 --rendu`, puis regarde les planches de `planches-rendu/` : chaque élément apparaît à son moment, aucun sous-titre sur les yeux ni la bouche, rien de coupé.
+6. `node system/tools/check-safe-zones.mjs videos/<dossier> <réseaux>` : « Rien dans les zones cachées » pour chaque réseau.
 
 ## 4. Le son, le contrôle, le rendu final
 
@@ -42,4 +45,4 @@ Montre le plan à la personne en quelques lignes (temps, mise en page, ce qu’o
 
 La personne parle comme à un monteur : « moins de bruitages », « coupe à 11 s », « le titre plus gros », « enlève le plein écran ». Modifie `plan.json` puis la composition, refais le rendu, et repasse le contrôleur sur ce qui a changé. Ne publie jamais rien.
 
-Si un retour vaut pour toutes ses vidéos (« toujours moins de bruitages », « jamais de plein écran »), propose de l’écrire dans `ma-marque/brand.md` (style des effets) ou `ma-marque/regles.md`, montre la ligne exacte, et écris-la après son accord.
+Si un retour vaut pour toutes ses vidéos (« toujours moins de bruitages », « jamais de plein écran »), propose de l’écrire dans la fiche du style utilisé (`ma-marque/styles/<nom>.md`, façon de monter), `ma-marque/brand.md` (couleurs, polices) ou `ma-marque/regles.md`, montre la ligne exacte, et écris-la après son accord.
