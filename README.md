@@ -37,7 +37,7 @@ Claude prépare la vidéo, te propose son plan de montage, puis te montre une pl
 
 ## Ce qui reste sur ton ordinateur
 
-Tes vidéos, ta marque (`ma-marque/`) et tes montages (`videos/`) ne quittent jamais ton ordinateur. Une mise à jour du studio ne les touche pas.
+Tes vidéos, ta marque (`ma-marque/`) et tes montages (`videos/`) restent en fichiers sur ton ordinateur et ne sont envoyés nulle part par le studio. Pour monter, Claude regarde des images de ta vidéo et lit son texte, comme dans n’importe quelle conversation avec Claude : ne lui donne pas une vidéo que tu ne lui confierais pas. Une mise à jour du studio ne touche pas à ces dossiers.
 
 ## Comment c’est fait
 

@@ -3,7 +3,7 @@
 // Every helper adds tweens to the paused timeline `tl` at an absolute time `at`, in seconds.
 // Brand colours, read from brand.css at load time (never written in this file).
 const cssVar = (n, d) => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || d);
-const C_ACC = cssVar("--accent", "#EAB300"), C_TEXT = cssVar("--text", "#232323"), C_SURF = cssVar("--surface-2", "#E9E9E3"),
+const C_ACC = cssVar("--accent", "#FF6B4A"), C_TEXT = cssVar("--text", "#232323"), C_SURF = cssVar("--surface-2", "#E9E9E3"),
       C_BG = cssVar("--bg", "#FFFFFF"), C_OK = cssVar("--ok", "#20653C");
 window.Motion = function (tl) {
   const gsap = window.gsap;
@@ -58,7 +58,7 @@ window.Motion = function (tl) {
   };
 
   // A hub (a logo) with cards around it: each dotted link draws, then its card pops in and
-  // lights up in amber. `links` and `cards` are in the same order; `order` is the lighting order.
+  // lights up in the accent colour. `links` and `cards` are in the same order; `order` is the lighting order.
   const hub = (hubSel, links, cards, at, order, gap) => {
     const L = $$(links), C = $$(cards), seq = order || L.map((_, i) => i);
     tl.fromTo($(hubSel), { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: "back.out(2)", immediateRender: false }, at);
@@ -74,7 +74,7 @@ window.Motion = function (tl) {
   };
 
   // Wireframe phones of a generic app. phone(kind, style) returns the HTML of one screen:
-  // "a" calendar, "b" list of slots, "c" confirmation. Tiles are outlined (off-white, amber
+  // "a" calendar, "b" list of slots, "c" confirmation. Tiles are outlined (off-white, accent
   // accents); fill(phoneEl, at) fills them one by one like puzzle pieces; filled(phoneEl)
   // shows a finished screen at once.
   // CSS needed:

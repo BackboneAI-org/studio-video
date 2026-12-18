@@ -2,6 +2,8 @@
 
 Les logos des outils cités dans les vidéos. `prepare.mjs` les copie tous dans `public/logos/` de chaque vidéo : `<img src="logos/notion.svg">`.
 
+Les logos et les marques appartiennent à leurs propriétaires. Ils servent seulement à désigner l’outil cité dans la vidéo, sans suggérer de partenariat. Licences : `LICENSE-lobe-icons.txt` et `../../THIRD_PARTY_NOTICES.md`.
+
 ## Règle
 
 - Toujours le logo officiel et sa couleur officielle. Ne jamais redessiner un logo, ne jamais en changer la couleur.
