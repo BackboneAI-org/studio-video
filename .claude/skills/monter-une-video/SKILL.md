@@ -41,3 +41,5 @@ Montre le plan à la personne en quelques lignes (temps, mise en page, ce qu’o
 ## 5. Les retours
 
 La personne parle comme à un monteur : « moins de bruitages », « coupe à 11 s », « le titre plus gros », « enlève le plein écran ». Modifie `plan.json` puis la composition, refais le rendu, et repasse le contrôleur sur ce qui a changé. Ne publie jamais rien.
+
+Si un retour vaut pour toutes ses vidéos (« toujours moins de bruitages », « jamais de plein écran »), propose de l’écrire dans `ma-marque/brand.md` (style des effets) ou `ma-marque/regles.md`, montre la ligne exacte, et écris-la après son accord.
