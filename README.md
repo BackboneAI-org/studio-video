@@ -8,7 +8,7 @@ Il tourne dans **Claude Code**, l’onglet **Code** de l’application Claude su
 
 1. Ouvre l’application Claude, onglet **Code**.
 2. Choisis un dossier où ranger le studio (par exemple `Documents`), puis écris :
-   > Installe le studio vidéo depuis https://github.com/BackboneAI-org/studio-video et vérifie que tout marche.
+   > Installe le studio vidéo depuis https://github.com/BackboneAI-org/studio-video, puis suis les instructions de son skill « installer-le-studio » pour vérifier que tout marche.
 3. Claude télécharge le studio, installe ce qui manque et te dit quand c’est prêt. Il peut te demander d’accepter une installation : lis ce qu’il propose avant de dire oui. La première fois, compte quelques minutes : il télécharge aussi la transcription (environ 500 Mo).
 4. **Ensuite, ouvre toujours le studio lui-même** : nouvelle conversation dans l’onglet Code, dossier `studio-video`. C’est là que Claude trouve les règles et les skills du studio.
 
