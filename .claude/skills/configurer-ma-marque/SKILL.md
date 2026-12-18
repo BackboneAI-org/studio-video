@@ -1,17 +1,25 @@
 ---
 name: configurer-ma-marque
-description: "Configure la marque de la personne dans le studio vidéo : couleurs, polices, logo, style des sous-titres et des effets, rangés dans ma-marque/. À utiliser quand elle dit « configure ma marque », « mets mes couleurs », « change la police », « ajoute mon logo », ou avant un premier montage si ma-marque/ n’existe pas."
+description: "Configure la marque de la personne dans le studio vidéo à partir de ce qu’elle a déjà (page de marque, site, logo, posts, vidéos) : couleurs, polices, logo, style des sous-titres et des effets, rangés dans ma-marque/. À utiliser quand elle dit « configure ma marque », « mets mes couleurs », « change la police », « ajoute mon logo », ou avant un premier montage si ma-marque/ n’existe pas."
 ---
 
 # Configurer ma marque
 
 Le résultat : un dossier `ma-marque/` sur le modèle de `marque-demo/` (mêmes fichiers, mêmes noms de variables), que le studio utilise pour chaque nouvelle vidéo. Les vidéos déjà montées ne changent pas.
 
-## 1. Partir de ce qui existe
+## 1. Apprendre la marque de ce qui existe déjà
 
-Demande, une question à la fois :
-1. **Ton site, ta charte ou un post dont tu aimes le style ?** Un lien ou un fichier. Sur un site, relève les couleurs et les polices réellement utilisées (les styles de la page), pas une impression.
-2. **Ton logo** : un fichier SVG ou PNG. S’il manque, on s’en passe : le studio n’en a pas besoin pour monter.
+Ne fais pas remplir un questionnaire : la personne a déjà sa marque quelque part. Pose **une seule question** :
+
+> « Montre-moi ce que tu as déjà sur ta marque : ce que tu veux parmi ta page de marque (par exemple dans Notion), ton site, ton logo, ta charte, des posts ou des vidéos que tu as publiés. Glisse les fichiers ou colle les liens, je m’occupe du reste. »
+
+Puis lis tout ce qu’elle donne, sans redemander ce que tu peux trouver :
+- **Une page de marque** (Notion, Google Docs…) : lis-la par le connecteur s’il est branché (`+` → `Connecteurs`). Sinon, demande-lui de copier-coller la page ou de l’exporter en PDF.
+- **Un site** : relève les couleurs et les polices réellement utilisées (les styles de la page), pas une impression.
+- **Des posts, des vidéos, une charte** : regarde-les pour le style (sobre ou très animé, sous-titres, mots mis en couleur, ton).
+- **Le logo** : SVG ou PNG. Sans logo, on s’en passe : le studio n’en a pas besoin pour monter.
+
+Ne pose ensuite que les questions auxquelles ces éléments ne répondent pas, regroupées en un seul message, chacune avec ta proposition (« Je propose X, ça te va ? »). Si elle n’a presque rien, propose une marque à partir de son logo ou d’une couleur qu’elle aime.
 
 ## 2. Proposer la marque
 
@@ -22,7 +30,9 @@ Montre une proposition courte, à valider :
 - **Le style des sous-titres** : blanc avec ombre (le plus lisible sur un visage), ou une autre proposition.
 - **Le style des effets** : sobre ou très dynamique, nombre de bruitages.
 
-Rends une image de contrôle pour que la personne voie le résultat : la planche de `marque-demo` adaptée (un titre avec un mot en couleur d’accent, une carte, un badge, un sous-titre sur une image de sa vidéo si elle en a une).
+Montre-la en image plutôt qu’en mots : une page 1080 × 1920 avec la nouvelle `brand.css` (un titre avec un mot en couleur d’accent, une carte, un badge, un sous-titre posé sur une image de sa vidéo si elle en a une), capturée avec le navigateur de HyperFrames, puis regardée avant de la montrer.
+
+Si ce qu’elle t’a donné contient aussi des règles (ce qu’il ne faut jamais montrer, son appel à l’action, les noms à bien écrire) ou ses réseaux, garde-les : propose à la fin de les reprendre avec `configurer-mes-regles` et `configurer-mes-outils`, sans lui redemander.
 
 ## 3. Écrire `ma-marque/`
 
