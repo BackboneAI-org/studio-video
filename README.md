@@ -45,3 +45,11 @@ Tes vidéos, ta marque (`ma-marque/`) et tes montages (`videos/`) restent en fic
 - ffmpeg coupe, mixe et encode.
 - Les bruitages viennent d’[earshot](https://github.com/Leonxlnx/earshot) (MIT).
 - Le studio sépare la décision (le plan de montage) des outils qui l’exécutent : voir `system/moteurs/`.
+
+## Licence
+
+Le studio est sous licence [PolyForm Noncommercial 1.0.0](LICENSE.md) : tu peux l’utiliser, le modifier et le partager gratuitement pour un usage **non commercial** (usage personnel, études, associations).
+
+**Tout usage commercial demande une autorisation écrite de BackboneAI**, par exemple monter les vidéos de ton entreprise ou de tes clients, ou intégrer le studio à une offre payante. Les clients de BackboneAI reçoivent cette autorisation de BackboneAI. Pour la demander : hello@backboneai.io.
+
+Les fichiers fournis par d’autres (polices, GSAP, logos, sons) gardent leur propre licence : voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

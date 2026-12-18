@@ -1,6 +1,6 @@
 # Fichiers tiers fournis avec le studio
 
-Ces fichiers gardent leur propre licence.
+Le code du studio est sous licence PolyForm Noncommercial 1.0.0 (`LICENSE.md`). Les fichiers ci-dessous gardent leur propre licence.
 
 | Fichier | Origine | Licence |
 |---|---|---|
